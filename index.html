@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SivaShop | Online Shopping</title>
+<style>
+:root{--primary:#6c3df4;--dark:#17142b;--bg:#f6f7fb;--card:#fff;--text:#202033;--muted:#74758a;--accent:#ffb703}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 16px #0002}
+.top{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-size:25px;font-weight:900;white-space:nowrap}.logo span{color:var(--accent)}
+.search{flex:1;display:flex;background:#fff;border-radius:30px;overflow:hidden}.search input{border:0;outline:0;padding:12px 16px;width:100%;font-size:15px}.search button{border:0;background:var(--accent);padding:0 18px;font-weight:bold;cursor:pointer}
+.cartBtn{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:25px;padding:11px 16px;cursor:pointer;font-weight:bold}
+.hero{max-width:1200px;margin:22px auto;padding:0 20px}.banner{background:linear-gradient(115deg,#6c3df4,#17142b);border-radius:22px;padding:40px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:220px}.banner h1{font-size:clamp(28px,5vw,48px);margin:0 0 12px}.banner p{color:#e4ddff;font-size:17px}.banner .cta{display:inline-block;background:var(--accent);color:#211b36;text-decoration:none;padding:12px 22px;border-radius:25px;font-weight:bold}.bannerArt{font-size:100px;filter:drop-shadow(0 10px 12px #0003)}
+main{max-width:1200px;margin:0 auto;padding:0 20px 40px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 16px}.sectionHead h2{margin:0}.categories{display:flex;gap:10px;overflow:auto;padding-bottom:8px}.cat{border:1px solid #e3e2ee;background:#fff;border-radius:25px;padding:10px 17px;white-space:nowrap;cursor:pointer}.cat.active,.cat:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #25204a0b;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 10px 24px #25204a15}.product img{width:100%;height:190px;object-fit:contain;background:#fff;padding:15px}.info{padding:15px}.info h3{font-size:16px;margin:0 0 8px;min-height:38px}.price{font-size:20px;font-weight:bold;color:var(--primary)}.old{font-size:13px;color:#999;text-decoration:line-through;margin-left:7px}.rating{font-size:13px;color:#d18b00;margin:8px 0}.add{width:100%;border:0;background:var(--dark);color:#fff;border-radius:9px;padding:11px;cursor:pointer;font-weight:bold}.add:hover{background:var(--primary)}
+.cartPanel{display:none;position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#fff;z-index:30;box-shadow:-8px 0 30px #0002;padding:20px;overflow:auto}.cartPanel.show{display:block}.cartTop{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eee;border-radius:50%;width:35px;height:35px;cursor:pointer}.cartItem{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}.cartItem img{width:65px;height:65px;object-fit:contain}.cartItem div{flex:1}.qty button{border:1px solid #ddd;background:#f7f7f7;padding:5px 9px;cursor:pointer}.total{font-size:22px;font-weight:bold;display:flex;justify-content:space-between;margin:20px 0}.checkout{width:100%;padding:14px;background:#20a464;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:35px}
+footer{text-align:center;background:var(--dark);color:#ccc;padding:25px;font-size:14px}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,1fr)}.bannerArt{font-size:75px}}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:10px;padding:12px}.logo{font-size:22px}.search{order:3;flex-basis:100%}.banner{padding:26px;min-height:180px}.bannerArt{font-size:55px}.banner p{font-size:14px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product img{height:145px}.info{padding:11px}.info h3{font-size:14px}.price{font-size:18px}.hero,main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="logo">Siva<span>Shop</span></div>
+<div class="search"><input id="searchInput" placeholder="Search products..." oninput="renderProducts()"><button onclick="renderProducts()">Search</button></div>
+<button class="cartBtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</div></header>
+<section class="hero"><div class="banner"><div><h1>Shop Smart.<br>Live Better.</h1><p>Great products. Great prices. Delivered to your doorstep.</p><a class="cta" href="#products">Shop Now →</a></div><div class="bannerArt">🛍️</div></div></section>
+<main>
+<div class="sectionHead"><h2>Shop by Category</h2></div>
+<div class="categories" id="categories"></div>
+<div class="sectionHead" id="products"><h2>Popular Products</h2><span id="resultCount"></span></div>
+<div class="products" id="productGrid"></div>
+</main>
+<footer>© 2026 SivaShop · Online Shopping<br>Demo storefront — connect a payment and order system before accepting real orders.</footer>
+<aside class="cartPanel" id="cartPanel"><div class="cartTop"><h2>🛒 Your Cart</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div><button class="checkout" onclick="checkout()">Order via WhatsApp</button><p style="font-size:12px;color:#777">Edit the WhatsApp number in the HTML before publishing.</p></aside>
+<script>
+const products=[
+{id:1,name:"Wireless Bluetooth Headphones",cat:"Electronics",price:1299,old:1999,emoji:"🎧",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"},
+{id:2,name:"Smart Watch Series",cat:"Electronics",price:1899,old:2999,emoji:"⌚",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"},
+{id:3,name:"Classic Sports Shoes",cat:"Fashion",price:1599,old:2499,emoji:"👟",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"},
+{id:4,name:"Stylish Backpack",cat:"Fashion",price:899,old:1399,emoji:"🎒",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80"},
+{id:5,name:"Portable Bluetooth Speaker",cat:"Electronics",price:999,old:1599,emoji:"🔊",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80"},
+{id:6,name:"Premium Sunglasses",cat:"Fashion",price:599,old:999,emoji:"🕶️",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80"},
+{id:7,name:"Coffee Mug Set",cat:"Home",price:449,old:699,emoji:"☕",img:"https://images.unsplash.com/photo-1514228742587-6b1558fcan?auto=format&fit=crop&w=500&q=80"},
+{id:8,name:"LED Desk Lamp",cat:"Home",price:799,old:1199,emoji:"💡",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80"}
+];
+let category="All",cart={};
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function makeCategories(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("")}
+function setCategory(c){category=c;makeCategories();renderProducts()}
+function renderProducts(){let q=document.getElementById("searchInput").value.toLowerCase();let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));document.getElementById("resultCount").textContent=list.length+" items";document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300?text=${encodeURIComponent(p.name)}'"><div class="info"><h3>${p.name}</h3><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div><div class="rating">★★★★★ <span style="color:#888">4.5</span></div><button class="add" onclick="addToCart(${p.id})">＋ Add to Cart</button></div></article>`).join("")||"<p>No products found.</p>"}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;let items=products.filter(p=>cart[p.id]);document.getElementById("cartItems").innerHTML=items.length?items.map(p=>`<div class="cartItem"><img src="${p.img}" onerror="this.src='https://placehold.co/100?text=Item'"><div><b>${p.name}</b><br>${money(p.price)} × ${cart[p.id]}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button> ${cart[p.id]} <button onclick="changeQty(${p.id},1)">＋</button></div></div>`).join(""):'<div class="empty">Your cart is empty 🛍️</div>';document.getElementById("cartTotal").textContent=money(items.reduce((s,p)=>s+p.price*cart[p.id],0))}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("cartPanel").classList.add("show")}function closeCart(){document.getElementById("cartPanel").classList.remove("show")}
+function checkout(){let items=products.filter(p=>cart[p.id]);if(!items.length){alert("Your cart is empty!");return}let msg="Hello SivaShop! I want to order:%0A"+items.map(p=>p.name+" x "+cart[p.id]+" = "+money(p.price*cart[p.id])).join("%0A")+"%0ATotal: "+money(items.reduce((s,p)=>s+p.price*cart[p.id],0));let phone="919965058667";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank")}
+makeCategories();renderProducts();updateCart();
+</script>
+</body>
+</html>
